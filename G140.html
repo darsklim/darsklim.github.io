@@ -1,19 +1,29 @@
-<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ONKRON G140 — проверка установки</title>
+<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ONKRON G140 и G160 — проверка установки</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f4f8;color:#182538;font:14px 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1600px;margin:auto;padding:24px 3%}header,.row,nav,.seg,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.line{justify-content:space-between}h1{font-size:clamp(22px,2.1vw,32px);letter-spacing:-.8px;margin:2px 0 5px}small,.hint{color:#607085;font-size:13px;line-height:1.55}.tag{font-weight:700;font-size:11px;letter-spacing:1.6px;color:#42706b}button,select,input{font:inherit;cursor:pointer}button,select{border:1px solid #d6deea;border-radius:9px;padding:9px 13px;background:white;color:inherit;font-weight:600}button:hover{background:#e8eff6}button.on{color:white;background:#193f48;border-color:#193f48}button:focus-visible{outline:3px solid #66a9fe}nav{margin:19px 0 14px}nav b{margin-right:5px}section{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:16px}.box{border-radius:18px;border:1px solid #dde4ee;background:white;box-shadow:0 3px 14px #11365006;overflow:hidden}#scene{position:relative;background:radial-gradient(ellipse at 50% 40%,#293c54,#101c2c 80%);height:clamp(460px,62vh,800px);touch-action:none;user-select:none}canvas{position:absolute;inset:0;width:100%;height:100%}#hud{cursor:grab}#hud:active{cursor:grabbing}.toolbar{position:absolute;top:15px;left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none}.toolbar button{background:#182537dd;color:#c1d0e3;border:1px solid #44546a;pointer-events:auto;font-size:13px}.toolbar .on{background:#f1f6fc;color:#122230}.legend{position:absolute;bottom:15px;width:100%;text-align:center;color:#c7d7e8;pointer-events:none;font-size:13px;padding:0 15px}.pad{padding:18px 20px}#report{line-height:1.55;font-size:13px}#report b{display:block;font-size:15px;margin-bottom:4px}aside{padding:19px}h2{font-size:17px;margin:0 0 13px}hr{border:0;border-top:1px solid #e3e8ef;margin:17px 0}.seg{display:flex;gap:5px}.seg button{flex:1;padding:9px 6px;font-size:13px}.seg button:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}label{display:block;margin:13px 0 6px;font-size:13px}output{font-weight:650;color:#0f6867}input[type=range]{width:100%;margin:7px 0 0;accent-color:#147d79;height:15px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 20px;border-bottom:1px solid #e3e8ef}.metrics b{display:block;font-size:20px;margin-top:3px}.metrics div+div{padding-left:14px;border-left:1px solid #e3e8ef}#find{width:100%;background:#10736f;color:white;border:0;margin:13px 0 6px}#find:hover{background:#0b5b59}details{margin-top:15px;padding:14px 18px;font-size:14px;line-height:1.6}summary{font-weight:650;cursor:pointer}a{color:#0d736e}#extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}.bad{color:#bc402e}.ok{color:#076b56}#note{margin-top:4px} @media(max-width:940px){section{grid-template-columns:1fr}#scene{height:clamp(360px,70vw,550px)}main{padding:16px 10px}.toolbar{top:9px;left:8px;right:8px}.metrics{padding:12px}.metrics b{font-size:16px}.legend{font-size:12px}.toolbar button,nav button{padding:8px;font-size:12px}.row{gap:4px}}
 .profiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.profile{padding:10px 12px;background:#1a293b;color:#edf6ff;border-radius:12px;border:2px solid transparent;font-size:13px}.focus{border-color:#3ec3af}.profile svg{display:block;width:100%;height:auto;max-height:234px;touch-action:none;user-select:none;overflow:visible;margin:3px 0}.profile text{font:12px Segoe UI;fill:#bdd0df}.profile .line{margin:3px 0}.profile strong{color:white}#profiles .profile svg g{pointer-events:all}#xray.on{background:#96e8d8;color:#142938}#report{padding:12px 20px}#scene{height:clamp(380px,52vh,670px)}@media(max-width:600px){.profiles{grid-template-columns:1fr}.profile svg{max-height:210px}.toolbar{flex-wrap:wrap;gap:6px}.toolbar button{font-size:11px;padding:6px}.pad{padding:10px}.profile{font-size:12px}}
 #stop{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;background:#ffde9e;color:#543415;border-radius:8px;font-weight:600;box-shadow:0 2px 8px #1113;text-align:center;padding:8px 14px;pointer-events:none}#clearance{font-size:13px;color:#425673;line-height:1.55;margin-top:8px}</style>
-<main><header><div><div class="tag">G140-B &nbsp; / &nbsp; ВЫЛЕТ 571 ММ</div><h1>ONKRON G140 — проверка установки</h1><small>Стол 150 × 75 × 3 см &nbsp; · &nbsp; Упоры сзади и справа &nbsp; · &nbsp; Размеры в сантиметрах</small></div><div class="row"><button id="undo">↶ Назад</button><button id="reset">Сбросить</button></div></header>
+<style>body.g160 .only140,body:not(.g160) .only160,label[hidden]{display:none!important}
+#models{margin-bottom:10px;background:white;padding:10px 14px;border:1px solid #dfe7ec;border-radius:14px}
+#models button.on{background:#12384b;color:white}#models span{font-size:14px;color:#425870}
+#models .limit{flex-basis:100%;font-size:14px;color:#884614;background:#fff2dc;border-radius:8px;padding:8px 12px}</style>
+<main><header><div><div class="tag">ONKRON &nbsp; / &nbsp; ДВА МОНИТОРА</div><h1>Примерка кронштейна</h1><small>Стол 150 × 75 × 3 см &nbsp; · &nbsp; Упоры сзади и справа &nbsp; · &nbsp; Размеры в сантиметрах</small></div><div class="row"><button id="undo">↶ Назад</button><button id="reset">Сбросить</button></div></header>
+<nav id="models"><button id="g160">G160</button><button id="g140">G140</button>
+<span class="only160">Общее основание · вылет до 48,5 см · высота 17–41,5 см · 2–8 кг на плечо</span>
+<span class="only140">Стойка с хомутами · вылет до 57,1 см · высота 10,7–61,4 см · 2–15 кг на плечо</span>
+<div class="only160 limit"><b>Xiaomi 34″ превышает паспортный предел G160 в 32″.</b> <span id="load160"></span> Расчёт показывает только геометрию.</div></nav>
 <nav style="margin-bottom:6px"><b>Вплотную справа</b><button data-fit="0">Минимум глубины</button><button data-fit="1">Центры на одной линии</button><button data-fit="2">Dell под углом</button><button data-fit="3">С запасом у стен</button></nav>
 <nav><b>Другие положения</b><button data-d="10">+10 см · шире</button><button data-d="12">+12 см · 63 см</button><button data-d="24" title="Больше места для проверки движения">Раздвинуть</button><button id="demo" style="background:#11736f;color:white">Показать механизм</button><button id="arms" class="on">✓ Рычаги</button><button id="save">Сохранить</button><button id="restore">Мой вариант</button></nav>
 <section><div class="box"><div id="scene"><canvas id="gl"></canvas><canvas id="hud"></canvas><div class="toolbar"><div class="row"><button id="topview">Сверху</button><button id="persp">3D</button><button id="front">Из кресла</button></div><div class="row"><button id="xray">Сквозной вид</button><button id="minus">−</button><button id="plus">+</button></div></div><div id="stop" hidden role="status"></div><div class="legend" id="legend"></div></div>
 <div class="metrics"><div><small>Спинка 27″ от стены</small><b id="m0"></b></div><div><small>Спинка 34″ от стены</small><b id="m1"></b></div><div><small>Между центрами</small><b id="m2"></b></div></div>
-<div class="pad" id="report" aria-live="polite"></div><div class="pad" style="border-top:1px solid #dee5ec"><h2>Профили рычагов по высоте</h2><small>Потяни жёлтую точку, чтобы передвинуть хомут, или цветную, чтобы поднять экран. Звенья показаны в развёртке, шкала в см.</small><div class="profiles" id="profiles"></div><small>Вылет газлифта — сколько места занимает наклонное звено в плане. Пунктир показывает изменение вылета и высоты.</small></div></div>
-<aside class="box"><h2>Настройка экранов</h2><div class="seg"><button id="a0" style="--c:#52e0cc">Dell 27″</button><button id="a1" style="--c:#ae9aff">Xiaomi 34″</button></div><div id="sl"></div><div style="background:#edf4f6;padding:12px;border-radius:10px;margin-top:12px"><b>Поворот вокруг стойки</b><div id="rotors"></div><div style="display:flex;align-items:center;gap:6px"><input type="checkbox" checked id="autoBase" style="width:16px;margin:0"><label for="autoBase" style="margin:0">Автоповорот хомутов</label></div><div class="hint">Тяни хомут в 3D влево или вправо. Сверху тяни цветную стрелку по кругу. Автоповорот помогает при перемещении экрана.</div></div><details open style="margin-top:13px"><summary style="cursor:pointer">Шарниры G140 и VESA</summary><div id="more"></div></details><div class="hint" id="angles"></div><div style="background:#edf4f6;padding:10px;border-radius:8px;margin:12px 0 7px;font-size:13px"><b>До ближайшей точки корпуса</b><div class="line" style="margin-top:5px">Сзади <output id="rear"></output> Справа <output id="side"></output></div></div><div id="delta" class="hint"></div><hr><h2>Общее основание</h2><div id="bs"></div><div id="clearance"></div><div class="line"><small>Сгибы плеч</small><div class="row"><button id="f0">↔ 27″</button><button id="f1">↔ 34″</button></div></div><button id="find">Подобрать стойку и хомуты</button><div class="hint" id="note">Экраны останутся на месте. Подбираются углы обоих хомутов, высоты и сгибы.</div></aside></section>
-<details class="box"><summary>Размеры мониторов и допущения расчёта</summary><div id="extra"></div><p>По замерам задние крышки находятся в 15 и 11 см от задней стены. Для сравнения принято около 63 см между центрами спинок в плане. За ориентир взяты <a href="https://i01.appmifile.com/webfile/globalimg/Global_UG/Mi_Ecosystem/Mi_Curved_Gaming_Monitor_34/Mi_CurvedMonitor_34_All_V1.pdf#page=13">Mi Curved Gaming Monitor 34″</a> (ширина 81,04 см, изгиб около 5,6 см для 1500R) и <a href="https://downloads.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-u2717d-monitor_reference%20guide_en-us.pdf">Dell U2717D</a> (ширина 61,13 см). Точные модели не подтверждены. Толщина, высота и углы приблизительные. При повороте или изменении размеров экран автоматически отодвигается от стены, если это нужно. Четыре примера у правой стены используют разные позиции оси стойки и зазор 3,6 мм между внутренними лицевыми кромками. «С запасом у стен» добавляет 15 мм за кронштейном и оставляет 10 мм справа от корпуса. «Минимум глубины» даёт наименьший вынос ближнего края среди этих вариантов. «Раздвинуть» оставляет запас для проверки движения и выходит за желаемые 12 см. Две кнопки со смещением загружают разные примеры, сдвинутые к креслу на 10 и 12 см. Первый требует большего расстояния между мониторами. Сохранены исходные расстояния от спинок до стены для отсчёта смещения.</p>
-<p><b>Геометрия G140-B, версия 571 мм.</b> По <a href="https://media.adeo.com/mkp/625e94bf41802fe3be0475f9738bae65/media.pdf#page=2" target="_blank">чертежу на странице 2</a> основание 108 × 108 мм, ось в 38 мм от заднего края основания, труба Ø35 мм, стойка 360 мм. Крепление через столешницу 10–50 мм, здесь 30 мм. Цепочка от стойки до VESA — 47, 180, 278 и 66 мм. Высота центра 107–614 мм. Допустимая нагрузка 2–15 кг на плечо. VESA 75 или 100 мм, площадка 115 мм. Два хомута и сгибы поворачиваются вокруг вертикальных осей. Диапазон нижнего шарнира 270°, головки 180°, наклона от −45° до +90°, вращения 360°. Реальное движение ограничено окружающими деталями.</p>
-<p><b>Допущения.</b> Перепад на газлифте от −12 до +20 см, хомуты на высоте 5–33 см с разносом от 5,5 см, подъём от хомута до сгиба 10 см, радиус сгиба 2,5 см. Точные привязки осей, нейтральное положение ограничителей, толщина звеньев и ход газлифта оценены по рисунку. Модель не рассчитывает усилие пружин. На схеме высот показана развёртка звеньев. Вращение дисплея видно в 3D.</p>
-<p>Корпус Xiaomi разбит на 12 объёмных секций. Учитываются стенки, наклон, высота, площадки VESA, основание, стойка и расстояния между рычагами. При соприкосновении движение ограничивается. Поворот каждого хомута на 360° доступен в пределах свободного пространства. Нулевое направление у Dell влево, у Xiaomi вправо. Автоповорот ищет ближайший допустимый угол в пределах 8° на шаг движения. Подбор сохраняет центры и позы мониторов, ищет положение стойки на глубине 4–30 см с шагом 1 см, сгибы, углы хомутов с шагом 15° и высоты с шагом 2 см. Ноутбук, провода, крепёж под столом и точное смещение VESA не проверяются. Требуется примерка. Для версии 636 мм эта схема не подходит.</p></details></main>
+<div class="pad" id="report" aria-live="polite"></div><div class="pad" style="border-top:1px solid #dee5ec"><h2>Профили рычагов по высоте</h2><small>Потяни цветную точку для изменения высоты экрана. <span class="only140">Жёлтая точка двигает хомут.</span> Звенья показаны в развёртке, шкала в см.</small><div class="profiles" id="profiles"></div><small>Вылет газлифта — сколько места занимает наклонное звено в плане. Пунктир показывает изменение вылета и высоты.</small></div></div>
+<aside class="box"><h2>Настройка экранов</h2><div class="seg"><button id="a0" style="--c:#52e0cc">Dell 27″</button><button id="a1" style="--c:#ae9aff">Xiaomi 34″</button></div><div id="sl"></div><div class="only140" style="background:#edf4f6;padding:12px;border-radius:10px;margin-top:12px"><b>Поворот вокруг стойки</b><div id="rotors"></div><div style="display:flex;align-items:center;gap:6px"><input type="checkbox" checked id="autoBase" style="width:16px;margin:0"><label for="autoBase" style="margin:0">Автоповорот хомутов</label></div><div class="hint">Тяни хомут в 3D влево или вправо. Сверху тяни цветную стрелку по кругу. Автоповорот помогает при перемещении экрана.</div></div><details open style="margin-top:13px"><summary style="cursor:pointer">Наклон, вращение и VESA</summary><div id="more"></div></details><div class="hint" id="angles"></div><div style="background:#edf4f6;padding:10px;border-radius:8px;margin:12px 0 7px;font-size:13px"><b>До ближайшей точки корпуса</b><div class="line" style="margin-top:5px">Сзади <output id="rear"></output> Справа <output id="side"></output></div></div><div id="delta" class="hint"></div><hr><h2>Общее основание</h2><div id="bs"></div><div id="clearance"></div><div class="line"><small>Сгибы плеч</small><div class="row"><button id="f0">↔ 27″</button><button id="f1">↔ 34″</button></div></div><button id="find">Подобрать положение основания</button><div class="hint" id="note">Подбор сохраняет положение экранов и меняет положение основания и сгибов.</div></aside></section>
+<details class="box"><summary>Размеры мониторов и допущения расчёта</summary><div id="extra"></div><p>По замерам задние крышки находятся в 15 и 11 см от задней стены. Для сравнения принято около 63 см между центрами спинок в плане. За ориентир взяты <a href="https://i01.appmifile.com/webfile/globalimg/Global_UG/Mi_Ecosystem/Mi_Curved_Gaming_Monitor_34/Mi_CurvedMonitor_34_All_V1.pdf#page=13">Mi Curved Gaming Monitor 34″</a> (ширина 81,04 см, изгиб около 5,6 см для 1500R) и <a href="https://downloads.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-u2717d-monitor_reference%20guide_en-us.pdf">Dell U2717D</a> (ширина 61,13 см). Точные модели не подтверждены. Толщина, высота и углы приблизительные. При повороте или изменении размеров экран автоматически отодвигается от стены, если это нужно. Четыре примера у правой стены используют разные позиции основания и зазор 3,6 мм между внутренними лицевыми кромками. «С запасом у стен» добавляет 15 мм за кронштейном и оставляет 10 мм справа от корпуса. «Минимум глубины» даёт наименьший вынос ближнего края среди этих вариантов. «Раздвинуть» оставляет запас для проверки движения и выходит за желаемые 12 см. Две кнопки со смещением загружают разные примеры, сдвинутые к креслу на 10 и 12 см. Первый требует большего расстояния между мониторами. Сохранены исходные расстояния от спинок до стены для отсчёта смещения.</p>
+<p class="only160"><b>G160, версия 13–32″, 2–8 кг.</b> По <a href="https://d.otto.de/files/c9336106-cf21-4281-bc6e-6b226bc0bbb7.pdf#page=2" target="_blank">чертежу на стр. 2</a> нижнее звено в плане 160 мм, проекция газлифта 225–275 мм, головка 50 мм. Диапазон поворота снизу 270°, в сгибе 360°, у экрана 180°. Наклон от −45° до +90°, вращение 360°. VESA 75 и 100 мм. Столешница 30 мм подходит по толщине для струбцины (10–83 мм) и сквозного крепежа (10–60 мм).</p>
+<p class="only160"><b>Допущения для G160.</b> Основание 16 × 12 см, расстояние между осями 5,2 см, высота сгиба около 25,7 см, толщина рычагов и положение ограничителей оценены по рисунку. Поиск перебирает положения центра основания с шагом 1 см и варианты сгиба. Координаты относятся к центру модели основания. Положение отверстия, крепёж снизу, кабели и усилие газлифтов проверь на месте.</p>
+<p class="only140"><b>Геометрия G140-B, версия 571 мм.</b> По <a href="https://media.adeo.com/mkp/625e94bf41802fe3be0475f9738bae65/media.pdf#page=2" target="_blank">чертежу на странице 2</a> основание 108 × 108 мм, ось в 38 мм от заднего края основания, труба Ø35 мм, стойка 360 мм. Крепление через столешницу 10–50 мм, здесь 30 мм. Цепочка от стойки до VESA — 47, 180, 278 и 66 мм. Высота центра 107–614 мм. Допустимая нагрузка 2–15 кг на плечо. VESA 75 или 100 мм, площадка 115 мм. Два хомута и сгибы поворачиваются вокруг вертикальных осей. Диапазон нижнего шарнира 270°, головки 180°, наклона от −45° до +90°, вращения 360°. Реальное движение ограничено окружающими деталями.</p>
+<p class="only140"><b>Допущения.</b> Перепад на газлифте от −12 до +20 см, хомуты на высоте 5–33 см с разносом от 5,5 см, подъём от хомута до сгиба 10 см, радиус сгиба 2,5 см. Точные привязки осей, нейтральное положение ограничителей, толщина звеньев и ход газлифта оценены по рисунку. Модель не рассчитывает усилие пружин. На схеме высот показана развёртка звеньев. Вращение дисплея видно в 3D.</p>
+<p class="only140">Корпус Xiaomi разбит на 12 объёмных секций. Учитываются стенки, наклон, высота, площадки VESA, основание, стойка и расстояния между рычагами. При соприкосновении движение ограничивается. Поворот каждого хомута на 360° доступен в пределах свободного пространства. Нулевое направление у Dell влево, у Xiaomi вправо. Автоповорот ищет ближайший допустимый угол в пределах 8° на шаг движения. Подбор сохраняет центры и позы мониторов, ищет положение стойки на глубине 4–30 см с шагом 1 см, сгибы, углы хомутов с шагом 15° и высоты с шагом 2 см. Ноутбук, провода, крепёж под столом и точное смещение VESA не проверяются. Требуется примерка. Для версии 636 мм эта схема не подходит.</p></details></main>
 <script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -45,9 +55,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script><script>
 'use strict';
 const $=id=>document.getElementById(id), pi=Math.PI,rad=pi/180,clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),fmt=n=>Number(n.toFixed(1)).toLocaleString('ru-RU'),cm=n=>fmt(n)+' см',add=(a,b,k=1)=>[a[0]+k*b[0],a[1]+k*b[1]],sub=(a,b)=>add(a,b,-1),len=a=>Math.hypot(...a),dst=(a,b)=>len(sub(a,b)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1],unit=a=>[Math.cos(a*rad),Math.sin(a*rad)],normal=u=>[-u[1],u[0]],cols=['#4de3cd','#b49aff'],bad='#ff715d',basecol='#ffc161';
+let dual=true; const pivotHeight=41.5-Math.sqrt(27.5**2-22.5**2);
 let showArms=true; $("arms").onclick=()=>{showArms=!showArms;$("arms").classList.toggle("on",showArms);$("arms").textContent=showArms?"✓ Рычаги":"Показать рычаги";draw()};let S,sel=1,mode='top',zoom=1,yaw=-.22,elev=.59,W,H,drag,hit=[],undo=[],saved,glok=false;
 function initial(d){return {rise:10,m:[{collar:9,x:38,z:15+d,a:-32,h:30,w:61.13,b:4,c:0},{collar:19,x:100.86,z:11+d,a:13,h:30,w:81.04,b:5,c:5.58}],x:70,z:9,f:[1,-1]}}
-function remember(){undo.push(JSON.stringify(S));if(undo.length>60)undo.shift();$('note').textContent='Экраны останутся на месте. Подбираются углы обоих хомутов, высоты и сгибы.'}
+function remember(){undo.push(JSON.stringify(S));if(undo.length>60)undo.shift();$('note').textContent='Подбор сохраняет положение экранов и меняет положение основания и сгибов.'}
 const N=['Dell','Xiaomi'],B=27.8, V=(x,y,z)=>new THREE.Vector3(x,y,z),plan=a=>[a.x,a.z],XYZ=(p,h)=>V(p[0],h,p[1]),axes=[V(1,0,0),V(0,1,0),V(0,0,1)];
 function initM(m,i){m.tilt??=0;m.spin??=0;m.ht??=i?35:35.4;m.base??=0;m.mass??=i?6.5:4.5;m.vesa??=100;m.collar??=i?16:5}
 function volume(o,u,v,n,w,h,d){
@@ -73,7 +84,7 @@ function screen(m){
  body.push(volume(a.lerp(b,.5),U,v,Z,w/2+.11,m.ht/2+.05,m.b/2+.16))
  }
  const plate=volume(o.clone().addScaledVector(n,-.35),u,v,n,5.75,5.75,.35);
- const boxes=[...body,plate],hinge=o.clone().addScaledVector(n,-6.6);
+ const boxes=[...body,plate],hinge=o.clone().addScaledVector(n,dual?-5:-6.6);
  return {m,p,o,n,u:plan(u),v:plan(n),at,point,path,body,plate,boxes,end:plan(hinge),ey:hinge.y,
  rear:Math.min(...boxes.map(x=>x.min.z)),side:150-Math.max(...boxes.map(x=>x.max.x)),bottom:Math.min(...boxes.map(x=>x.min.y))}
 }
@@ -82,12 +93,12 @@ function constrain(){S.rise??=10;S.m.forEach(initM);
  for(let m of S.m){let g=limits(m);m.x=clamp(m.x+Math.min(0,g.side),0,150);m.z=clamp(m.z-Math.min(0,g.rear),0,70)}
 }
 function links(p,s,f,c,i,base=s.m.base){
- const H=c+S.rise,e=s.end,h=s.ey,dy=h-H,b=Math.sqrt(Math.max(0,B*B-dy*dy)),a=18,
- axis=unit((i?0:180)+base),root=add(p,axis,4.7),d=sub(e,root),l=len(d),u=l<1e-8?[1,0]:d.map(x=>x/l),
+ const H=dual?pivotHeight:c+S.rise,e=s.end,h=s.ey,dy=h-H,b=Math.sqrt(Math.max(0,(dual?27.5:B)**2-dy*dy)),a=dual?16:18,
+ axis=unit((i?0:180)+(dual?0:base)),root=add(p,axis,dual?2.6:4.7),d=sub(e,root),l=len(d),u=l<1e-8?[1,0]:d.map(x=>x/l),
  x=clamp((l*l+a*a-b*b)/(2*Math.max(l,1e-8)),-a,a),j=add(add(root,u,x),normal(u),f*Math.sqrt(Math.max(0,a*a-x*x))),
- err=Math.abs(Math.hypot(dst(j,e),dy)-B),dir=sub(j,root),to=sub(e,j),
+ err=Math.abs(Math.hypot(dst(j,e),dy)-(dual?27.5:B)),dir=sub(j,root),to=sub(e,j),
  swing=Math.atan2(dot(normal(axis),dir),dot(axis,dir))/rad,head=Math.atan2(dot(normal(to),unit(s.m.a+90)),dot(to,unit(s.m.a+90)))/rad;
- return {root,j,e,p,H,h,c,dy,b,err,swing,head,angle:Math.asin(clamp(dy/B,-1,1))/rad}
+ return {root,j,e,p,H,h,c,dy,b,err,swing,head,angle:Math.asin(clamp(dy/(dual?27.5:B),-1,1))/rad}
 }
 function seg(a,y,b,h,r){return {a,b,y,h,r}}
 function panelHit(L,s,own=false){
@@ -114,7 +125,7 @@ function armLimit(l,center,i){
  const n=N[i]+' · ';
  if(Math.min(l.root[1]-2,l.j[1]-2.5,l.e[1]-2.2,center[1]-1.6)<-1e-7)return n+'упор в заднюю стену';
  if(Math.max(l.root[0]+2,l.j[0]+2.5,l.e[0]+2.2,center[0]+1.6)>150.0000001)return n+'упор в правую стену';
- if(l.dy< -12||l.dy>20)return n+'предел хода газлифта';
+ if(dual?(l.h<17-1e-6||l.h>41.500001):(l.dy< -12||l.dy>20))return n+'предел хода газлифта';
  if(l.err>1e-6)return n+'предел вылета рычага';
  if(Math.abs(l.swing)>135)return n+'упор нижнего звена (270°)';
  if(Math.abs(l.head)>90)return n+'упор головки VESA (180°)';
@@ -122,28 +133,30 @@ function armLimit(l,center,i){
  return ''
 }
 function arm(q,p,i,f,c,fast=false,base=q[i].m.base){
+ if(dual)c=6;
  let s=q[i],L=links(p,s,f,c,i,base),{root,j,e,H,h}=L,why=armLimit(L,s.p,i);
  L.blocked=!!why;
  if(fast&&why)return null;
- let msgs=L.msgs=why?[why]:[],parts=L.parts=[seg(p,c,root,c,2),seg(root,c,j,c+3,1.9),seg(j,c+3,j,H,2.4),seg(j,H,e,h,2.1),seg(e,h,s.p,s.m.h,1.6),seg(p,c-2.5,p,c+2.5,2.9),seg(j,H,j,H+.0001,2.5)];
+ let msgs=L.msgs=why?[why]:[],parts=L.parts=dual?[seg(root,3,root,c,2.1),seg(root,c,j,H-5,2),seg(j,H-5,j,H,2.4),seg(j,H,e,h,2.1),seg(e,h,s.p,s.m.h,1.6),seg(j,H,j,H+.0001,2.5)]:[seg(p,c,root,c,2),seg(root,c,j,c+3,1.9),seg(j,c+3,j,H,2.4),seg(j,H,e,h,2.1),seg(e,h,s.p,s.m.h,1.6),seg(p,c-2.5,p,c+2.5,2.9),seg(j,H,j,H+.0001,2.5)];
  for(let k=0;k<2;k++)if(parts.some((g,n)=>(n!==4||k!==i)&&panelHit(g,q[k])))msgs.push('Плечо '+N[i]+' задевает корпус '+N[k]);
- if(parts.slice(2,5).some(g=>segGap(g,seg(p,0,p,37,1.75))<0))msgs.push('Плечо '+N[i]+' задевает стойку');
+ if(!dual&&parts.slice(2,5).some(g=>segGap(g,seg(p,0,p,37,1.75))<0))msgs.push('Плечо '+N[i]+' задевает стойку');
  return L
 }
 function fixed(q,p){
  let errors=[],pole=seg(p,0,p,37,1.75);
  q[0].overlap??=intersects(q[0],q[1]);
  if(q[0].overlap)errors.push('Корпуса мониторов соприкасаются');
- const foot=volume(XYZ([p[0],p[1]+1.6],.9),...axes,5.4,.9,5.4);
+ if(dual&&(p[0]<8||p[0]>142||p[1]<6||p[1]>69))errors.push("Основание G160 выходит за край стола");const foot=dual?volume(XYZ(p,1.5),...axes,8,1.5,6):volume(XYZ([p[0],p[1]+1.6],.9),...axes,5.4,.9,5.4);
  for(let i=0;i<2;i++){
  let s=q[i];
- if(s.m.h<10.7||s.m.h>61.4)errors.push('Предел высоты центра VESA');if(s.bottom<0)errors.push(N[i]+' упирается в стол');
+ if(s.m.h<(dual?17:10.7)||s.m.h>(dual?41.5:61.4))errors.push('Предел высоты центра VESA');if(s.bottom<0)errors.push(N[i]+' упирается в стол');
  if(s.rear<-.00001||s.side<-.00001)errors.push(N[i]+' упирается в стену');
- if(panelHit(pole,s)||s.boxes.some(b=>collide(b,foot)))errors.push('Стойка задевает '+N[i])
+ if((!dual&&panelHit(pole,s))||s.boxes.some(b=>collide(b,foot)))errors.push('Опора задевает '+N[i])
  }
  return errors
 }
 function pair(a,b){
+ if(dual)return a.parts.some(g=>b.parts.some(h=>segGap(g,h)<-.0001))?'Рычаги пересекаются':'';
  if(Math.abs(a.c-b.c)<5.5)return 'Разнеси хомуты по высоте минимум на 5,5 см';
  for(let g of a.parts)for(let h of b.parts){
  if(g===a.parts[5]&&h===b.parts[5])continue;
@@ -158,10 +171,23 @@ function pair(a,b){
 function test(q,p,f){
  let a=q.map((s,i)=>arm(q,p,i,f[i],s.m.collar)),extra=fixed(q,p),clash=pair(...a);
  let msgs=[...extra,...a[0].msgs,...a[1].msgs];if(clash)msgs.push(clash);
- return {a,msgs,red:a.map(l=>!!clash||!!l.msgs.length),screens:q.map((_,i)=>q[0].overlap||msgs.some(t=>t.includes('корпус '+N[i])||t.includes('Стойка задевает '+N[i]))),score:msgs.length}
+ return {a,msgs,red:a.map(l=>!!clash||!!l.msgs.length),screens:q.map((_,i)=>q[0].overlap||msgs.some(t=>t.includes('корпус '+N[i])||t.includes('Опора задевает '+N[i]))),score:msgs.length}
 }
 const wrap=a=>a-360*Math.floor((a+180)/360);
 function search(q,step=2){
+ if(dual){
+ if(intersects(...q))return null;
+ let best=-Infinity,found=null;
+ for(let z=6;z<=60;z+=step)for(let x=8;x<=142;x+=step){
+ let p=[x,z];if(q.some((s,i)=>dst(s.end,[x+(i?2.6:-2.6),z])>43.50001)||fixed(q,p).length)continue;
+ let choices=q.map((s,i)=>[1,-1].map(f=>{let l=arm(q,p,i,f,6,true);if(l)l.f=f;return l}).filter(l=>l&&!l.msgs.length));
+ for(let l of choices[0])for(let r of choices[1]){
+ if(pair(l,r))continue;
+ let score=Math.min(...[l,r].map(v=>Math.min(v.j[1]-2.5,43.5-dst(v.root,v.e),.1*(90-Math.abs(v.head)))),z-6)-.012*dst(p,[S.x,S.z]);
+ if(score>best){best=score;found={x,z,c:[6,6],base:[0,0],f:[l.f,r.f]}}
+ }
+ }return found
+ }
  let best=Infinity,res=null;
  if(intersects(...q))return null;
  let ys=q.map(s=>Array.from(new Set([s.m.collar,...Array.from({length:15},(_,j)=>5+2*j)])).filter(c=>Math.abs(s.ey-c-S.rise-4)<=16));
@@ -189,29 +215,29 @@ function solve(){
  let btn=$('find');btn.disabled=true;btn.textContent='Проверяю варианты…';
  setTimeout(()=>{try{let q=S.m.map(screen),res=search(q,1);
  if(!res){$('note').textContent=q[0].overlap?'Сначала раздвинь корпуса экранов.':'На этой сетке подходящего варианта нет. Попробуй изменить высоту центра или угол экрана.';return}
- remember();showArms=true;$('arms').classList.add('on');$('arms').textContent='✓ Рычаги';S.x=res.x;S.z=res.z;S.f=res.f;S.m.forEach((m,i)=>{m.collar=res.c[i];m.base=res.base[i]});presetMove=true;draw();$('note').textContent='Подобраны стойка, хомуты и сгибы. Положение экранов сохранено.'
- }finally{btn.disabled=false;btn.textContent='Подобрать стойку и хомуты'}} ,30)
+ remember();showArms=true;$('arms').classList.add('on');$('arms').textContent='✓ Рычаги';S.x=res.x;S.z=res.z;S.f=res.f;S.m.forEach((m,i)=>{m.collar=res.c[i];m.base=res.base[i]});presetMove=true;draw();$('note').textContent='Найдено положение основания. Положение экранов сохранено.'
+ }finally{btn.disabled=false;btn.textContent='Подобрать положение основания'}} ,30)
 }
 
 function profiles(result){
  const g=$('profiles');g.innerHTML=result.a.map((l,i)=>{
- const x=42,j=x+22.7*3,E=j+3*l.b,y=h=>218-h*3,cl=cols[i],cc=l.msgs.length?bad:cl;
+ const x=42,j=x+(dual?16:22.7)*3,E=j+3*l.b,y=h=>218-h*3,cl=cols[i],cc=l.msgs.length?bad:cl;
  return '<div class="profile '+(sel===i?'focus':'')+'"><div class="line"><strong>'+N[i]+' '+(i?'34':'27')+'″</strong><span style="color:'+cl+'">'+fmt(l.angle)+'°</span></div>'+
  '<svg viewBox="0 -50 270 293" data-idx="'+i+'">'+[0,10,20,30,40,50,60].map(h=>'<path stroke="#42536a" d="M25 '+y(h)+'h240"/><text x="0" y="'+(y(h)+4)+'">'+h+'</text>').join('')+
- '<path d="M42 218V110" stroke="#8595a9" stroke-width="8"/><path d="M25 218h235" stroke="#abbaca" stroke-width="3"/>'+
- '<path d="M42 '+y(l.c)+' h14.1 L'+j+' '+y(l.c+3)+' V'+y(l.H)+' L'+E+' '+y(l.h)+'  l'+(19.8*Math.cos(S.m[i].tilt*rad))+' '+(3*(l.h-S.m[i].h))+'" stroke="'+cc+'" stroke-width="8" fill="none" stroke-linejoin="round"/>'+
+ '<path d="M42 218V'+(dual?200:110)+'" stroke="#8595a9" stroke-width="8"/><path d="M25 218h235" stroke="#abbaca" stroke-width="3"/>'+
+ '<path d="M42 '+y(l.c)+' h'+(dual?0:14.1)+' L'+j+' '+y(dual?l.H-5:l.c+3)+' V'+y(l.H)+' L'+E+' '+y(l.h)+'  l'+((dual?15:19.8)*Math.cos(S.m[i].tilt*rad))+' '+(3*(l.h-S.m[i].h))+'" stroke="'+cc+'" stroke-width="8" fill="none" stroke-linejoin="round"/>'+
  '<path d="M'+j+' '+y(l.H)+' H'+E+' V'+y(l.h)+'" stroke="#9eafc5" stroke-dasharray="4 3" fill="none"/>'+
- '<rect x="'+(E+20)+'" y="'+y(S.m[i].h+S.m[i].ht/2)+'" width="11" height="'+3*S.m[i].ht+'" rx="3" fill="#798aa3"/>'+
+ '<rect x="'+(E+(dual?15:20))+'" y="'+y(S.m[i].h+S.m[i].ht/2)+'" width="11" height="'+3*S.m[i].ht+'" rx="3" fill="#798aa3"/>'+
  '<circle cx="'+j+'" cy="'+y(l.H)+'" r="5" fill="#182538" stroke="white"/>'+
- [[42,l.c,'collar','#ffbc62'],[E,S.m[i].h,'h',cl]].map(([X,V,key,col])=>'<g data-key="'+key+'" style="cursor:ns-resize"><circle cx="'+X+'" cy="'+y(V)+'" r="11" fill="'+col+'"/><text x="'+X+'" y="'+(y(V)+5)+'" text-anchor="middle" style="fill:#132536;font-size:16px">↕</text></g>').join('')+
- '<text x="35" y="237">Хомут '+fmt(l.c)+'</text><text x="146" y="237">Центр '+fmt(S.m[i].h)+'</text></svg><div class="line">Вылет газлифта <strong>'+cm(l.b)+'</strong></div><div class="line">Перепад высоты <strong>'+cm(l.dy)+'</strong></div></div>'}).join('')
+ [[42,l.c,'collar','#ffbc62'],[E,S.m[i].h,'h',cl]].slice(dual?1:0).map(([X,V,key,col])=>'<g data-key="'+key+'" style="cursor:ns-resize"><circle cx="'+X+'" cy="'+y(V)+'" r="11" fill="'+col+'"/><text x="'+X+'" y="'+(y(V)+5)+'" text-anchor="middle" style="fill:#132536;font-size:16px">↕</text></g>').join('')+
+ '<text x="35" y="237">'+(dual?'Опора':'Хомут '+fmt(l.c))+'</text><text x="146" y="237">Центр '+fmt(S.m[i].h)+'</text></svg><div class="line">Вылет газлифта <strong>'+cm(l.b)+'</strong></div><div class="line">Перепад высоты <strong>'+cm(l.dy)+'</strong></div></div>'}).join('')
 }
 let moving;
 $('profiles').onpointerdown=e=>{let svg=e.target.closest('svg');if(!svg)return;sel=+svg.dataset.idx;let key=e.target.closest('[data-key]')?.dataset.key;if(key){remember();moving={key,y:e.clientY,h:S.m[sel][key],factor:293/svg.getBoundingClientRect().height/3};$('profiles').setPointerCapture(e.pointerId)}draw()};
 $('profiles').onpointermove=e=>{if(!moving)return;let k=moving.key;S.m[sel][k]=clamp(Math.round((moving.h-(e.clientY-moving.y)*moving.factor)*2)/2,k==='h'?10.7:5,k==='h'?61.4:33);draw()};
 $('profiles').onlostpointercapture=$('profiles').onpointerup=$('profiles').onpointercancel=()=>moving=null;
 const controls=[];
-function slider(parent,name,k,lo,hi,group,step=.5){let el=document.createElement('label');el.innerHTML='<span class="line">'+name+'<output></output></span><input aria-label="'+name+'" type="range" min="'+lo+'" max="'+hi+'" step="'+step+'">';$(parent).append(el);let input=el.lastElementChild,obj=()=>group==='B'?S:S.m[group==='M'?sel:group];input.onpointerdown=()=>{remember();if(k==='base')sel=group};input.onkeydown=e=>{if(!e.repeat)remember()};input.oninput=()=>{obj()[k]=+input.value;draw()};controls.push(()=>{let n=obj()[k];input.value=n;el.querySelector('output').textContent=fmt(n)+(['a','tilt','spin','base'].includes(k)?'°':k==='mass'?' кг':k==='vesa'?' мм':' см')})}
+function slider(parent,name,k,lo,hi,group,step=.5){let el=document.createElement('label');el.dataset.prop=k;el.innerHTML='<span class="line">'+name+'<output></output></span><input aria-label="'+name+'" type="range" min="'+lo+'" max="'+hi+'" step="'+step+'">';$(parent).append(el);let input=el.lastElementChild,obj=()=>group==='B'?S:S.m[group==='M'?sel:group];input.onpointerdown=()=>{remember();if(k==='base')sel=group};input.onkeydown=e=>{if(!e.repeat)remember()};input.oninput=()=>{obj()[k]=+input.value;draw()};controls.push(()=>{let n=obj()[k];input.value=n;el.querySelector('output').textContent=fmt(n)+(['a','tilt','spin','base'].includes(k)?'°':k==='mass'?' кг':k==='vesa'?' мм':' см')})}
 slider('sl','Центр от левого края','x',0,150,'M');slider('sl','Спинка от стены','z',0,70,'M');slider('sl','Поворот','a',-180,180,'M',1);slider('sl','Высота центра','h',10.7,61.4,'M',.1);slider('sl','Высота хомута на стойке','collar',5,33,'M');for(let i=0;i<2;i++)slider('rotors',N[i]+' · хомут','base',-180,180,i,1);
 slider('more','Наклон экрана','tilt',-45,90,'M',1);
 slider('more','Вращение дисплея','spin',-180,180,'M',1);
@@ -238,11 +264,11 @@ function topDraw(q,r,p){scale=Math.min((W-60)/158,(H-124)/91)*zoom;ox=W/2-75*sca
 rect(0,0,150,75,'#34465b');for(let i=0;i<150;i+=5)line([i,0],[i,75],i%25?'#ffffff0c':'#ffffff21');for(let i=0;i<75;i+=5)line([0,i],[150,i],i%25?'#ffffff0c':'#ffffff21');
 path([[0,0],[150,0],[150,75],[0,75],[0,0]].map(flat),'#74879e',1);rect(0,-2.5,152.5,2.5,'#c7b9a2');rect(150,0,2.5,75,'#ad9881');txt(add(flat([75,0]),[0,-2.5*scale-10]),'ЗАДНЯЯ СТЕНА');ctx.save();ctx.translate(...add(flat([152.5,37.5]),[11,0]));ctx.rotate(Math.PI/2);txt([0,0],'ПРАВАЯ СТЕНА');ctx.restore();txt(add(flat([0,44]),[-19,0]),'75');
 rect(60,49,45,15,'#152637');for(let i=0;i<15;i++)for(let j=0;j<5;j++)rect(60.6+2.94*i,49.6+2.9*j,2.52,2.42,'#293c4f');rect(74,61,15,2.4,'#405266');ctx.beginPath();ctx.ellipse(...flat([118,57]),3.4*scale,5.7*scale,0,0,7);ctx.fillStyle='#192b40';ctx.fill();
-rect(p[0]-5.4,p[1]-3.8,10.8,10.8,'#182534');
+if(dual)rect(p[0]-8,p[1]-6,16,12,'#182534');else rect(p[0]-5.4,p[1]-3.8,10.8,10.8,'#182534');
 if(showArms)r.a.forEach(({j,e},i)=>{let color=r.red[i]?bad:'#9eb4c9';let v=[p,r.a[i].root,j,e,q[i].p].map(flat);path(v,'#0c1826',4.2*scale);path(v,color,2.9*scale);ctx.setLineDash([]);disc(flat(j),Math.max(3,scale*2.5-1),'#1e2d3d',color);hit.unshift({id:'j'+i,x:flat(j)[0],y:flat(j)[1],w:10,h:10})});
 q.forEach((s,i)=>{let color=cols[i];for(let b of s.body)path(hull(b).map(flat),'#74889b',.5,'#50667e');if(showArms)path(hull(s.plate).map(flat),'#071522',1,'#263b4e');path(Array.from({length:13},(_,k)=>flat(s.point(k/6-1,s.m.b))),color,i===sel?4:2);let c=flat(s.p);disc(c,6,color,'#142234');let pos=flat(s.point(0,s.m.b+5));pill(pos,i?'Xiaomi 34″':'Dell 27″',color,i);let h=flat(s.point(i?.78:-.78,s.m.b+3));disc(h,11,color);txt(h,'↻','#102338',17);hit.unshift({id:'r'+i,x:h[0],y:h[1],w:14,h:14});let u=flat(s.p);ctx.setLineDash([3,5]);path([[u[0],oy],u],'#dae8f8aa');ctx.setLineDash([]);txt([u[0],oy+(u[1]-oy)*.45],fmt(s.m.z),'#fff',13)});
 let b=flat(p);disc(b,12,basecol,'#1d2831');txt(b,'✥','#142439',16);hit.unshift({id:2,x:b[0],y:b[1],w:12,h:12});
- if(showArms)r.a.forEach(({root},i)=>{
+ if(showArms&&!dual)r.a.forEach(({root},i)=>{
  const axis=sub(root,p);
  let d;
  for(let offset of [0,28,56,84]){
@@ -268,15 +294,16 @@ for(let [o,behind] of [[rear,cam.position.z<0],[right,cam.position.x>150]]){o.ra
 
 for(let x of [4,146])for(let z of [5,70])box(x,-35,z,4,64,4,0x152031);
 box(92,.12,55,80,.22,34,0x121c29);box(82,.8,55,45,1.5,15,0x090f17);for(let a=0;a<15;a++)for(let b=0;b<5;b++)box(61.5+a*2.93,1.7,49.4+2.78*b,2.55,.65,2.35,(a+b)%4?0x344055:0x43536b);box(82,2.1,60.5,16,.6,2.4,0x536279);mesh(new T.SphereGeometry(1,24,16),0x44526b,[118,1,55]).scale.set(3.4,2.5,6);
-box(p[0],.9,p[1]+1.6,10.8,1.8,10.8,0x111823,2);rod([p[0],1,p[1]],[p[0],37,p[1]],1.75,0x4a5566,2);
+if(dual){box(p[0],1.5,p[1],16,3,12,0x263344,2)}else{box(p[0],.9,p[1]+1.6,10.8,1.8,10.8,0x111823,2);rod([p[0],1,p[1]],[p[0],37,p[1]],1.75,0x4a5566,2);}
 q.forEach((s,i)=>{
  const L=r.a[i],{j,e,root,c,H,h}=L,m=s.m,col=cols[i],pt=(a,y)=>[a[0],y,a[1]];
  if(showArms){
+if(dual){rod(pt(root,3),pt(root,c),2.1,basecol,2);rod(pt(root,c),pt(j,H-5),1.95,0x435268,i);rod(pt(j,H-5),pt(j,H),2.35,0x394b60,i)}else{
  const handle='c'+i;
  rod(pt(p,c-2.5),pt(p,c+2.5),2.85,basecol,handle);
  rod(pt(p,c+1.55),pt(p,c+2.05),2.88,col,handle);
  rod(pt(p,c),pt(root,c),1.95,0x405169,handle);rod(pt(root,c-1.95),pt(root,c+1.95),1.99,col,handle);
- rod(pt(root,c),pt(j,c+3),1.85,0x435268,i);rod(pt(j,c+3),pt(j,H),2.35,0x394b60,i);
+ rod(pt(root,c),pt(j,c+3),1.85,0x435268,i);rod(pt(j,c+3),pt(j,H),2.35,0x394b60,i);}
  rod(pt(j,H),pt(e,h),2.05,col,i);rod(pt(e,h),pt(s.p,m.h),1.55,0x273953,i);
  for(let [a,y,size] of [[j,H,2.4],[e,h,2.1]])mesh(new T.SphereGeometry(size,18,14),0x293a50,pt(a,y),i)
  const b=s.plate,orient=new T.Matrix4().makeBasis(...b.a);
@@ -308,8 +335,9 @@ const fits=[
  [-22,12,14,73.2,4.2,22.4,6.1,108.8,11.8],
  [-2.1,1.8,11.3,74.75,10.5,140.7,15.2,96,6.4]
 ];
+const fits160=[[-2,2,10.2,73.9,18,38],[-5,13,13.4,75.8,14.9,40],[-23,10,11.8,70.8,9.5,40],[-2,2,11.7,74,19,38]];
 function tight(n,custom){
- const [a,b,z,x,y,t,c,u,h]=fits[n],v=example(),[l,r]=v.m;
+ const [a,b,z,x,y,t,c,u,h]=dual?[...fits160[n].slice(0,5),0,6,0,6]:fits[n],v=example(),[l,r]=v.m;if(dual)l.h=r.h=fits160[n][5];
  if(custom){
   v.rise=custom.rise;
   v.m.forEach((m,i)=>{for(let k of ['w','ht','c','b','mass','vesa'])m[k]=custom.m[i][k]});
@@ -329,7 +357,7 @@ function example(d=12){
  v.m.forEach((m,i)=>{initM(m,i);m.x=i?(d===12?96.86:103):34;
  if(d===12){m.a=i?23:-43;m.h=36;m.collar=i?18:6;m.base=i?-20:-60}
  else {m.a=i?23:-32;m.h=38;m.collar=i?8:20;m.base=i?60:80}
- });return v
+ });if(dual){v.x=d===12?62:67;v.z=d===12?13:10}return v
 }
 function copyState(){return {x:S.x,z:S.z,rise:S.rise,m:S.m.map(m=>({...m})),f:S.f.slice()}}
 function loadState(v){S.x=v.x;S.z=v.z;S.rise=v.rise;S.f=v.f.slice();v.m.forEach((m,i)=>Object.assign(S.m[i],m))}
@@ -348,6 +376,7 @@ function settlePreset(){
 }
 // Each motion step may use the moving screen's spare degree of freedom.
 function assist(i,why){
+ if(dual)return why;
  if(!why||i<0||!$('autoBase').checked)return why;
  const p=[S.x,S.z],q=S.m.map(screen),m=S.m[i],old=m.base;
  if(fixed(q,p).length)return why;
@@ -386,7 +415,7 @@ function enforce(){
  if(presetMove){
   presetMove=false;
   if(invalid()){
-   if(settlePreset())stopReason='Стойка и плечи скорректированы с учётом препятствий';
+   if(settlePreset())stopReason='Основание и плечи скорректированы с учётом препятствий';
    else {loadState(accepted||example());stopReason='Вариант недоступен. Сохранено предыдущее положение'}
   }
  }else if(accepted){
@@ -404,7 +433,7 @@ function enforce(){
  const banner=$('stop');banner.hidden=!stopReason;banner.textContent=stopReason;
 }
 
-function draw(){enforce();let q=S.m.map(screen),p=[S.x,S.z],r=test(q,p,S.f);profiles(r);$('angles').textContent='Нижнее звено '+fmt(r.a[sel].swing)+'° из ±135° · головка '+fmt(r.a[sel].head)+'° из ±90°';$('clearance').innerHTML='<b>Запас рычагов до стен</b>'+r.a.map((l,i)=>{const a=Math.min(l.root[1]-2,l.j[1]-2.5,l.e[1]-2.2,q[i].p[1]-1.6,p[1]-2.9),b=Math.min(148-l.root[0],147.5-l.j[0],147.8-l.e[0],148.4-q[i].p[0],147.1-p[0]);return '<div class="line"><b>'+N[i]+'</b> <span>сзади '+cm(Math.max(0,a))+'</span> <span>справа '+cm(Math.max(0,b))+'</span></div>'}).join('');hit=[];ctx.clearRect(0,0,W,H);$('gl').hidden=mode==='top';if(mode==='top')topDraw(q,r,p);else view3(q,r,p);
+function draw(){enforce();let q=S.m.map(screen),p=[S.x,S.z],r=test(q,p,S.f);profiles(r);$('angles').textContent='Нижнее звено '+fmt(r.a[sel].swing)+'° из ±135° · головка '+fmt(r.a[sel].head)+'° из ±90°';$('clearance').innerHTML='<b>Запас рычагов до стен</b>'+r.a.map((l,i)=>{const a=Math.min(l.root[1]-2,l.j[1]-2.5,l.e[1]-2.2,q[i].p[1]-1.6,p[1]-(dual?6:2.9)),b=Math.min(148-l.root[0],147.5-l.j[0],147.8-l.e[0],148.4-q[i].p[0],(dual?142:147.1)-p[0]);return '<div class="line"><b>'+N[i]+'</b> <span>сзади '+cm(Math.max(0,a))+'</span> <span>справа '+cm(Math.max(0,b))+'</span></div>'}).join('');hit=[];ctx.clearRect(0,0,W,H);$('gl').hidden=mode==='top';if(mode==='top')topDraw(q,r,p);else view3(q,r,p);
 controls.forEach(f=>f());for(let i of [0,1]){$('a'+i).classList.toggle('on',i===sel);$('m'+i).textContent=cm(S.m[i].z)}$('m2').textContent=cm(dst(q[0].p,q[1].p));let d=S.m[sel].z-(sel?11:15);$('delta').textContent=''+(d<0?'К стене на ':'К креслу на ')+cm(Math.abs(d));$('delta').className=d>12?'bad':'hint';
 for(let [id,m] of [['topview','top'],['persp','3d'],['front','front']])$(id).classList.toggle('on',mode===m);
 document.querySelectorAll('[data-fit]').forEach(el=>{
@@ -412,11 +441,12 @@ document.querySelectorAll('[data-fit]').forEach(el=>{
  el.classList.toggle('on',S.m.every((m,i)=>['x','z','a','tilt','spin','h'].every(k=>Math.abs(m[k]-v.m[i][k])<.01)))
 });
 document.querySelectorAll('[data-d]').forEach(el=>el.classList.toggle('on',S.m.every((m,i)=>Math.abs(m.z-[15,11][i]-Number(el.dataset.d))<.01)));
-$('legend').textContent=mode==='top'?'Цветные ↻ у стойки вращают хомуты. Жёлтая точка двигает стойку.':'Тяни хомут по горизонтали для поворота. Shift + экран — высота.';
+$('legend').textContent=dual?(mode==='top'?'Жёлтая точка двигает основание. Стрелки на экранах меняют угол.':'Тяни фон для обзора, экран для перемещения. Shift + экран меняет высоту.'):mode==='top'?'Цветные ↻ у стойки вращают хомуты. Жёлтая точка двигает стойку.':'Тяни хомут по горизонтали для поворота. Shift + экран — высота.';
+$('load160').textContent=S.m.some(m=>m.mass>8||m.mass<2)?'Масса вне допуска!':'По массе оба подходят.';
 let msg=r.msgs.slice();if(S.m.some((m,i)=>m.z>[27,23][i]))msg.push('Сдвиг превышает 12 см');const join=q[0].at(1,S.m[0].b).distanceTo(q[1].at(-1,S.m[1].b)),depth=Math.max(...q.flatMap(s=>s.body.map(b=>b.max.z)));
  const mm=x=>fmt(10*Math.max(0,x))+' мм';
- const warning=Math.min(q[1].side,...r.a.map(l=>l.j[1]-2.5))<.5?'<div style="color:#91510c;margin-top:6px">До стены меньше 5 мм. Для примерки выбери «С запасом у стен».</div>':'';
-$('report').innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px 26px;color:#116961"><b>Между кромками '+mm(join)+'</b><b>Справа '+mm(q[1].side)+'</b><b>Глубина до ближнего края '+cm(depth)+'</b></div><div style="margin-top:7px">Ось стойки — '+fmt(S.x*10)+' мм слева, '+fmt(S.z*10)+' мм от задней стены. Высота хомутов — Dell '+cm(S.m[0].collar)+', Xiaomi '+cm(S.m[1].collar)+'.</div><div class="hint">Зазор между лицевыми кромками измерен на их середине. Задняя стена → сгибы — Dell '+mm(r.a[0].j[1]-2.5)+', Xiaomi '+mm(r.a[1].j[1]-2.5)+'. Размеры расчётные. Перед сверлением нужна примерка.</div>'+warning+(msg.length?'<div class="bad">'+msg.join('. ')+'</div>':''); $('undo').disabled=!undo.length}
+ const warning=Math.min(q[1].side,...r.a.map(l=>l.j[1]-2.5))<.5?'<div style="color:#91510c;margin-top:6px">До стены меньше 5 мм. Для примерки выбери «С запасом у стен».</div>':'';if(dual&&r.a.some(l=>Math.abs(l.head)>88))msg.push('До предела поворота головки меньше 2°. Проверь угол при примерке.');
+$('report').innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px 26px;color:#116961"><b>Между кромками '+mm(join)+'</b><b>Справа '+mm(q[1].side)+'</b><b>Глубина до ближнего края '+cm(depth)+'</b></div><div style="margin-top:7px">Центр крепления — '+fmt(S.x*10)+' мм слева, '+fmt(S.z*10)+' мм от задней стены. '+(dual?(S.z>7?'Для такого отступа ориентируйся на сквозное крепление.':'Проверь вылет струбцины по месту.'):'Высота хомутов — Dell '+cm(S.m[0].collar)+', Xiaomi '+cm(S.m[1].collar)+'.')+'</div><div class="hint">Зазор между лицевыми кромками измерен на их середине. Задняя стена → сгибы — Dell '+mm(r.a[0].j[1]-2.5)+', Xiaomi '+mm(r.a[1].j[1]-2.5)+'. Размеры расчётные. Перед сверлением нужна примерка.</div>'+warning+(msg.length?'<div class="bad">'+msg.join('. ')+'</div>':''); $('undo').disabled=!undo.length}
 
 let hud=$('hud');function resize(){W=hud.clientWidth;H=hud.clientHeight;let k=Math.min(devicePixelRatio,2);hud.width=W*k;hud.height=H*k;ctx.setTransform(k,0,0,k,0,0);if(glok)renderer.setSize(W,H,false);draw()}
 function pick(x,y){let a=hit.find(t=>Math.abs(x-t.x)<t.w&&Math.abs(y-t.y)<t.h);if(a)return a.id;if(mode==='top'){let p=back(x,y);for(let i of [sel,1-sel]){let s=screen(S.m[i]);if(s.body.some(b=>inHull(p,b))||s.path.slice(1).some((b,j)=>pd(p,s.path[j],b)<Math.max(3.6,11/scale)))return i}}else{ray.setFromCamera({x:x/W*2-1,y:1-y/H*2},cam);const hits=ray.intersectObjects(objects.children);return (seeThrough&&hits.find(h=>/^c/.test(h.object.userData.id))||hits[0])?.object.userData.id}}
@@ -436,14 +466,31 @@ function mag(n){zoom=clamp(zoom*n,.65,2.1);draw()}hud.onwheel=e=>{e.preventDefau
 $('plus').onclick=()=>mag(1.12);$('minus').onclick=()=>mag(.89);
 function change(m){mode=m;zoom=1;yaw=m==='front'?0:-.24;elev=m==='front'?.14:.61;draw()}
 $('persp').onclick=()=>change('3d');$('front').onclick=()=>change('front');$('topview').onclick=()=>change('top');
-$('find').onclick=solve;$('reset').onclick=()=>{remember();S=tight(0);presetMove=true;change('top')};$('undo').onclick=()=>{if(undo.length){S=JSON.parse(undo.pop());presetMove=true;draw()}};
+$('find').onclick=solve;$('reset').onclick=()=>{remember();S=tight(dual?3:0);presetMove=true;change(glok?'3d':'top')};$('undo').onclick=()=>{if(undo.length){S=JSON.parse(undo.pop());presetMove=true;draw()}};
 document.querySelectorAll('[data-fit]').forEach(el=>el.onclick=()=>{
  remember();S=tight(+el.dataset.fit,accepted);presetMove=true;draw()
 });
 document.querySelectorAll('[data-d]').forEach(el=>el.onclick=()=>{remember();let d=+el.dataset.d;S=example(d);S.m.forEach((m,i)=>{for(let k of ['w','ht','c','b','mass','vesa'])m[k]=accepted.m[i][k]});S.rise=accepted.rise;presetMove=true;draw()});
-try{saved=localStorage.getItem('g140-body-v4')}catch{}$('restore').disabled=!saved;
-$('save').onclick=()=>{saved=JSON.stringify(S);$('restore').disabled=false;try{localStorage.setItem('g140-body-v4',saved);$('note').textContent='Сохранено в этом браузере.'}catch{$('note').textContent='Сохранено до закрытия страницы.'}};
+const slots={};function storeKey(){return dual?'g160-body-v1':'g140-body-v4'}
+$('save').onclick=()=>{saved=JSON.stringify(S);$('restore').disabled=false;try{localStorage.setItem(storeKey(),saved);$('note').textContent='Сохранено в этом браузере.'}catch{$('note').textContent='Сохранено до закрытия страницы.'}};
 $('restore').onclick=()=>{remember();S=JSON.parse(saved);presetMove=true;draw()};
 $('demo').onclick=()=>{showArms=true;$('arms').textContent='✓ Рычаги';$('arms').classList.add('on');seeThrough=true;$('xray').classList.add('on');change(glok?'3d':'top')};
-S=tight(0);init3();mode='top';resize();new ResizeObserver(resize).observe($('scene'));
+function switchArm(d){
+ if(S&&d===dual)return;
+ if(S)slots[dual]={s:copyState(),undo,saved};
+ dual=d;document.body.classList.toggle('g160',dual);
+ for(let id of ['g160','g140']){let active=(id==='g160')===dual;$(id).classList.toggle('on',active);$(id).setAttribute('aria-pressed',active)}
+ document.querySelectorAll('label[data-prop]').forEach(l=>{
+ const k=l.dataset.prop;l.hidden=dual&&['collar','rise'].includes(k);
+ const range=k==='h'?(dual?[17,41.5]:[10.7,61.4]):l.parentNode.id==='bs'?(k==='x'?(dual?[8,142]:[6,144]):[dual?6:4,60]):null;
+ if(range){let input=l.querySelector('input');input.min=range[0];input.max=range[1]}
+ });
+ accepted=null;presetMove=true;undo=slots[d]?.undo||[];saved=slots[d]?.saved||null;
+ try{saved=saved||localStorage.getItem(storeKey())}catch{}
+ $('restore').disabled=!saved;drag=null;
+ $('note').textContent='Подбор сохраняет положение экранов и меняет положение основания и сгибов.';
+ S=slots[d]?.s||tight(dual?3:0);resize()
+}
+$('g140').onclick=()=>switchArm(false);$('g160').onclick=()=>switchArm(true);
+init3();mode=glok?'3d':'top';switchArm(!location.pathname.endsWith('/G140.html'));new ResizeObserver(resize).observe($('scene'));
 </script></html>
